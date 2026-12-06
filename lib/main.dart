@@ -1,3 +1,5 @@
+import 'dart:convert';
+import 'package:http/http.dart' as http;
 import 'dart:io';
 import 'package:flutter/material.dart';
 import 'package:image_picker/image_picker.dart';
@@ -385,59 +387,116 @@ class _HomePageState extends State<HomePage> {
     padding: const EdgeInsets.all(16),
     children: [
       Container(
-        padding: const EdgeInsets.all(22),
+        padding: const EdgeInsets.all(24),
         decoration: BoxDecoration(
-          gradient: const LinearGradient(colors: [navy, blue]),
-          borderRadius: BorderRadius.circular(22),
+          gradient: const LinearGradient(
+            colors: [Color(0xFF071B49), Color(0xFF174A85), Color(0xFF2875A8)],
+            begin: Alignment.topLeft,
+            end: Alignment.bottomRight,
+          ),
+          borderRadius: BorderRadius.circular(24),
           border: Border.all(color: gold, width: 1.5),
+          boxShadow: [
+            BoxShadow(
+              color: navy.withValues(alpha: 0.20),
+              blurRadius: 14,
+              offset: const Offset(0, 6),
+            ),
+          ],
         ),
-        child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-          const Icon(Icons.workspace_premium, color: gold, size: 34),
-          const SizedBox(height: 8),
-          Text(t('आपका अपना डिजिटल मंच', 'Your digital platform'),
-            style: const TextStyle(color: Colors.white70)),
-          const SizedBox(height: 5),
-          Text(t('नमस्ते! स्वागत है', 'Welcome to Royal India'),
-            style: const TextStyle(color: Colors.white, fontSize: 25, fontWeight: FontWeight.bold)),
-          const SizedBox(height: 7),
-          Text(t('खेती, व्यापार, खरीदारी और जानकारी एक जगह।',
-            'Agriculture, business, shopping and information in one place.'),
-            style: const TextStyle(color: Colors.white, height: 1.5)),
-        ]),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Row(
+              children: [
+                const Icon(Icons.workspace_premium, color: gold, size: 38),
+                const SizedBox(width: 10),
+                const Text(
+                  'ROYAL INDIA',
+                  style: TextStyle(
+                    color: gold,
+                    fontSize: 22,
+                    fontWeight: FontWeight.bold,
+                    letterSpacing: 1.5,
+                  ),
+                ),
+              ],
+            ),
+            const SizedBox(height: 18),
+            Text(
+              t('आपका अपना डिजिटल मंच', 'Your digital platform'),
+              style: const TextStyle(color: Colors.white70, fontSize: 14),
+            ),
+            const SizedBox(height: 7),
+            Text(
+              t('नमस्ते! स्वागत है', 'Welcome to Royal India'),
+              style: const TextStyle(
+                color: Colors.white,
+                fontSize: 25,
+                fontWeight: FontWeight.bold,
+              ),
+            ),
+            const SizedBox(height: 9),
+            Text(
+              t('खेती, व्यापार और जरूरी जानकारी अब एक जगह।',
+                'Agriculture, business and useful information in one place.'),
+              style: const TextStyle(color: Colors.white, height: 1.5),
+            ),
+          ],
+        ),
       ),
-      const SizedBox(height: 22),
-      Text(t('मुख्य सुविधाएँ', 'Main services'),
-        style: const TextStyle(fontSize: 20, fontWeight: FontWeight.bold, color: navy)),
-      const SizedBox(height: 12),
+      const SizedBox(height: 24),
+      Text(
+        t('आपकी मुख्य सुविधाएँ', 'Your main services'),
+        style: const TextStyle(
+          fontSize: 21,
+          fontWeight: FontWeight.bold,
+          color: navy,
+        ),
+      ),
+      const SizedBox(height: 5),
+      Text(
+        t('अपनी जरूरत की सेवा चुनें', 'Choose a service you need'),
+        style: const TextStyle(color: Colors.black54, fontSize: 13),
+      ),
+      const SizedBox(height: 14),
       GridView.count(
         crossAxisCount: 2,
         shrinkWrap: true,
         physics: const NeverScrollableScrollPhysics(),
-        crossAxisSpacing: 12,
-        mainAxisSpacing: 12,
-        childAspectRatio: 1.15,
+        crossAxisSpacing: 14,
+        mainAxisSpacing: 14,
+        childAspectRatio: 1.12,
         children: [
-          _tile('🌾', t('कृषि सेवा', 'Agriculture'), t('50 विषयों की जानकारी', '50 useful topics'),
+          _tile('🌾', t('कृषि सेवा', 'Agriculture'),
+            t('फसल और खेती की जानकारी', 'Crop and farming information'),
             const Color(0xFFEAF5E5), () => _agriculture()),
-          _tile('💰', t('कमाई के अवसर', 'Earning'), t('नौकरी और कौशल', 'Jobs and skills'),
-            const Color(0xFFE9F8EF), () => _info(t('कमाई के अवसर', 'Earning'),
-            'स्थानीय नौकरी, कौशल प्रशिक्षण और स्वरोजगार के अवसर खोजें। किसी अनजान व्यक्ति को नौकरी के नाम पर पहले पैसे न दें।')),
-          _tile('🛒', t('शॉपिंग', 'Shopping'), t('खरीदें और बेचें', 'Buy and sell'),
-            const Color(0xFFFFF2E2), () => _info(t('शॉपिंग', 'Shopping'),
-            'यह शुरुआती जानकारी पेज है। ऑनलाइन भुगतान, ऑर्डर और डिलीवरी अभी चालू नहीं हैं।')),
-          _tile('🏪', t('बिजनेस', 'Business'), t('व्यापार और हिसाब', 'Business tools'),
+          _tile('🏪', t('बिजनेस', 'Business'),
+            t('व्यापार और हिसाब', 'Business tools'),
             const Color(0xFFF1EBFF), () => _info(t('बिजनेस', 'Business'),
             'दुकान, ग्राहक, बिक्री, खर्च और छोटे व्यवसाय के विचारों की जानकारी यहाँ मिलेगी।')),
-          _tile('🏛️', t('सरकारी योजनाएँ', 'Government schemes'), t('योजना की जानकारी', 'Scheme information'),
+          _tile('🏛️', t('सरकारी योजनाएँ', 'Government schemes'),
+            t('योजना की जानकारी', 'Scheme information'),
             const Color(0xFFEAF0FF), () => _category('योजना')),
-          _tile('📊', t('मंडी भाव', 'Market prices'), t('भाव की जानकारी', 'Price information'),
+          _tile('📊', t('मंडी भाव', 'Market prices'),
+            t('फसल के बाजार भाव', 'Crop market prices'),
             const Color(0xFFFFF6DD), () => _info(t('मंडी भाव', 'Market prices'),
             'मंडी भाव रोज बदलते हैं। फसल बेचने से पहले अपनी नजदीकी मंडी या आधिकारिक स्रोत से आज का भाव जरूर जाँचें।')),
         ],
       ),
-      const SizedBox(height: 18),
-      const Center(child: Text('ROYAL INDIA • VERSION 2.0',
-        style: TextStyle(color: Colors.blueGrey, fontWeight: FontWeight.bold, fontSize: 12))),
+      const SizedBox(height: 22),
+      Center(
+        child: Text(
+          'ROYAL INDIA • VERSION 2.0',
+          style: TextStyle(
+            color: Colors.blueGrey.shade400,
+            fontWeight: FontWeight.bold,
+            fontSize: 12,
+            letterSpacing: 1,
+          ),
+        ),
+      ),
+      const SizedBox(height: 12),
     ],
   );
 
@@ -471,8 +530,6 @@ class _HomePageState extends State<HomePage> {
       const Text('सभी सेवाएँ', style: TextStyle(fontSize: 22, fontWeight: FontWeight.bold, color: navy)),
       const SizedBox(height: 12),
       _service('🌾', 'कृषि सेवा', '50 कृषि विषय', _agriculture),
-      _service('💰', 'कमाई के अवसर', 'नौकरी और कौशल', () => _info('कमाई के अवसर', 'नौकरी, कौशल प्रशिक्षण और स्वरोजगार की जानकारी। नौकरी के लिए किसी को पहले पैसे न दें।')),
-      _service('🛒', 'शॉपिंग', 'खरीदें और बेचें', () => _info('शॉपिंग', 'यह डेमो पेज है। भुगतान और डिलीवरी अभी उपलब्ध नहीं हैं।')),
       _service('🏪', 'बिजनेस', 'व्यापार और हिसाब', () => _info('बिजनेस', 'छोटे व्यापार, दुकान प्रबंधन और खर्च का हिसाब रखने की जानकारी।')),
       _service('🏛️', 'सरकारी योजनाएँ', 'किसान और नागरिक योजनाएँ', () => _category('योजना')),
       _service('📊', 'मंडी भाव', 'फसल के बाजार भाव', () => _info('मंडी भाव', 'भाव की पुष्टि स्थानीय मंडी या आधिकारिक स्रोत से करें। लाइव भाव अभी उपलब्ध नहीं हैं।')),
@@ -687,6 +744,52 @@ class _CropPhotoPageState extends State<CropPhotoPage> {
     }
   }
 
+
+  bool isAnalyzing = false;
+  String? aiResult;
+
+  Future<void> analyzeCropPhoto() async {
+    if (selectedImage == null || isAnalyzing) return;
+
+    setState(() {
+      isAnalyzing = true;
+      aiResult = null;
+    });
+
+    try {
+      final bytes = await selectedImage!.readAsBytes();
+      final path = selectedImage!.path.toLowerCase();
+      final mimeType = path.endsWith('.png')
+          ? 'image/png'
+          : path.endsWith('.webp')
+              ? 'image/webp'
+              : 'image/jpeg';
+
+      final response = await http.post(
+        Uri.parse('https://royal-india-ai.balramprajapat627.workers.dev/'),
+        headers: {'Content-Type': 'application/json'},
+        body: jsonEncode({
+          'message': 'इस फसल की फोटो देखकर संभावित रोग, लक्षण और सुरक्षित उपाय हिंदी में बताइए। यदि पहचान निश्चित न हो तो स्पष्ट बताइए।',
+          'imageBase64': base64Encode(bytes),
+          'mimeType': mimeType,
+        }),
+      );
+
+      final data = jsonDecode(response.body);
+      if (response.statusCode == 200) {
+        aiResult = data['reply']?.toString() ?? response.body;
+      } else {
+        aiResult = 'जाँच में समस्या (${response.statusCode}): ${data['error'] ?? response.body}';
+      }
+    } catch (e) {
+      aiResult = 'जाँच नहीं हो पाई: $e';
+    } finally {
+      if (mounted) {
+        setState(() => isAnalyzing = false);
+      }
+    }
+  }
+
   @override
   Widget build(BuildContext context) {
     return Scaffold(
@@ -739,10 +842,37 @@ class _CropPhotoPageState extends State<CropPhotoPage> {
                 icon: const Icon(Icons.delete_outline),
                 label: const Text('फोटो हटाएँ'),
               ),
-            const Text(
-              'नोट: फोटो की AI जाँच की सुविधा अगले चरण में जोड़ी जाएगी।',
-              textAlign: TextAlign.center,
-            ),
+            if (selectedImage != null)
+              SizedBox(
+                width: double.infinity,
+                child: FilledButton.icon(
+                  onPressed: isAnalyzing ? null : analyzeCropPhoto,
+                  icon: isAnalyzing
+                      ? const SizedBox(
+                          width: 18,
+                          height: 18,
+                          child: CircularProgressIndicator(strokeWidth: 2),
+                        )
+                      : const Icon(Icons.biotech),
+                  label: Text(
+                    isAnalyzing ? 'AI जाँच कर रहा है...' : 'AI से जाँच करें',
+                  ),
+                ),
+              ),
+            if (aiResult != null)
+              Container(
+                constraints: const BoxConstraints(maxHeight: 180),
+                width: double.infinity,
+                margin: const EdgeInsets.only(top: 10),
+                padding: const EdgeInsets.all(12),
+                decoration: BoxDecoration(
+                  color: Colors.blue.withValues(alpha: 0.08),
+                  borderRadius: BorderRadius.circular(12),
+                ),
+                child: SingleChildScrollView(
+                  child: Text(aiResult!),
+                ),
+              ),
           ],
         ),
       ),
